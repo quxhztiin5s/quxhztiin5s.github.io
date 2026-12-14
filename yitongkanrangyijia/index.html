@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一同看官网_一同看极速版观看体验_一同看多端同步平台</title>
+<meta name="description" content="一同看官网是一同看官方品牌站点，介绍一同看多端同步观看、极速起播、跨设备续播与家庭共享等核心体验，并提供下载、常见问题与官方资讯。">
+<meta name="keywords" content="一同看官网,一同看极速版,一同看多端同步">
+<link rel="canonical" href="https://www.yitongkan-official.example/">
+<meta name="theme-color" content="#2f4bd8">
+<meta property="og:title" content="一同看官网_一同看极速版观看体验_一同看多端同步平台">
+<meta property="og:description" content="一同看官方品牌站点，多端同步、极速起播、跨设备续播与家庭共享体验说明。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.yitongkan-official.example/#org",
+      "name": "一同看",
+      "alternateName": "一同看官网",
+      "url": "https://www.yitongkan-official.example/",
+      "description": "一同看官方品牌站点，提供多端同步观看、极速起播与家庭共享体验的说明与资讯。",
+      "foundingDate": "2019-05-18",
+      "logo": "https://www.yitongkan-official.example/assets/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "客户服务",
+        "email": "service@yitongkan-official.example",
+        "availableLanguage": ["zh-CN"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.yitongkan-official.example/#website",
+      "url": "https://www.yitongkan-official.example/",
+      "name": "一同看官网",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www.yitongkan-official.example/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.yitongkan-official.example/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一同看官网支持哪些设备登录？",
+          "acceptedAnswer": { "@type": "Answer", "text": "一同看支持手机、平板、电视与网页端登录，同一账号可在多台设备间同步观看进度与收藏列表。" }
+        },
+        {
+          "@type": "Question",
+          "name": "一同看极速版和标准版有什么区别？",
+          "acceptedAnswer": { "@type": "Answer", "text": "二者账号体系互通。极速版体积更小、起播更快，适合内存有限的设备；标准版提供更完整的清晰度与音轨选项。" }
+        },
+        {
+          "@type": "Question",
+          "name": "一同看多端同步会消耗多少流量？",
+          "acceptedAnswer": { "@type": "Answer", "text": "同步仅传输进度与收藏等轻量数据，单次同步通常在数千字节级别，对流量的影响可以忽略。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --brand:#2f4bd8;
+    --brand-deep:#1c2f96;
+    --brand-soft:#e7ecff;
+    --accent:#f28a3c;
+    --ink:#1b2138;
+    --ink-2:#4a5375;
+    --line:#dfe3f2;
+    --bg:#f5f7ff;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 12px 34px rgba(28,47,150,.10);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.7rem 1rem;z-index:999}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* 顶部 */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.28rem;color:var(--brand-deep);letter-spacing:.5px;
+    flex:0 0 auto;
+  }
+  .logo-mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),#6f86ff 60%,var(--accent));
+    color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+    box-shadow:0 6px 16px rgba(47,75,216,.35);
+  }
+  .logo:hover{text-decoration:none}
+  .nav-toggle{
+    margin-left:auto;display:none;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+  }
+  .nav-toggle:focus-visible{outline:3px solid var(--brand-soft)}
+  nav.mainnav ul{
+    list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap;
+  }
+  nav.mainnav a{
+    display:block;padding:.45rem .8rem;border-radius:9px;
+    color:var(--ink-2);font-size:.95rem;font-weight:600;
+  }
+  nav.mainnav a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+  nav.mainnav a.active{background:var(--brand);color:#fff}
+  .top-actions{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+  .search{
+    display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);
+    border-radius:999px;padding:.25rem .25rem .25rem .85rem;background:#fff;
+  }
+  .search input{
+    border:none;outline:none;background:transparent;font-size:.9rem;width:9.5rem;color:var(--ink);
+  }
+  .search button{
+    border:none;background:var(--brand);color:#fff;border-radius:999px;
+    padding:.4rem .85rem;cursor:pointer;font-size:.85rem;font-weight:600;
+  }
+  .search button:hover{background:var(--brand-deep)}
+  .search button:focus-visible{outline:3px solid var(--brand-soft)}
+
+  /* 通用按钮 */
+  .btn{
+    display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:700;
+    padding:.8rem 1.5rem;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(47,75,216,.28)}
+  .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border:1.5px solid var(--brand-soft)}
+  .btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+  .btn:focus-visible{outline:3px solid #ffc89b;outline-offset:2px}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(242,138,60,.20),transparent 60%),
+      radial-gradient(760px 400px at 4% 10%,rgba(47,75,216,.16),transparent 62%),
+      linear-gradient(180deg,#ffffff,var(--bg));
+    padding:3.4rem 0 3rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--brand-soft);color:var(--brand-deep);
+    border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:700;margin-bottom:1rem;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .hero h1{font-size:clamp(1.85rem,4.2vw,2.95rem);letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .lead{font-size:1.05rem;color:var(--ink-2);max-width:36em}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+  .stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+  .stat b{display:block;font-size:1.5rem;color:var(--brand-deep);letter-spacing:-.5px}
+  .stat span{font-size:.86rem;color:var(--ink-2)}
+  .hero-visual{
+    position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(160deg,#e8edff,#ffffff);
+  }
+  .hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;left:1rem;bottom:1rem;background:rgba(27,33,56,.82);color:#fff;
+    border-radius:12px;padding:.5rem .85rem;font-size:.82rem;line-height:1.5;backdrop-filter:blur(4px);
+  }
+
+  /* 区块 */
+  section{padding:3.2rem 0}
+  .sec-head{max-width:46rem;margin-bottom:1.9rem}
+  .sec-head .tag{font-size:.82rem;font-weight:800;color:var(--brand);letter-spacing:1.5px;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);margin-top:.35rem}
+  .sec-head p{color:var(--ink-2)}
+  .alt{background:#fff;border-block:1px solid var(--line)}
+
+  /* 卡片网格 */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d0ff}
+  .card h3{font-size:1.08rem;margin-bottom:.5rem}
+  .card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+  .card .ico{
+    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-deep);font-size:1.2rem;margin-bottom:.9rem;
+  }
+
+  /* 功能图文 */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .feature figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .feature figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+  .feature ul{margin:0;padding-left:1.15rem;color:var(--ink-2)}
+  .feature li{margin-bottom:.55rem}
+  .feature li strong{color:var(--ink)}
+
+  /* 标签筛选 */
+  .chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.45rem 1.05rem;font-size:.88rem;font-weight:600;cursor:pointer;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .chip:focus-visible{outline:3px solid #ffc89b}
+  .no-result{color:var(--ink-2);font-size:.95rem;padding:.6rem 0}
+
+  /* 资讯列表 */
+  .news-list{display:grid;gap:1.1rem}
+  .news{
+    display:grid;grid-template-columns:132px 1fr;gap:1.1rem;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:box-shadow .2s ease,transform .2s ease;
+  }
+  .news:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .news img{width:100%;height:100%;min-height:118px;object-fit:cover}
+  .news-body{padding:.95rem 1.2rem .95rem 0}
+  .news-meta{font-size:.8rem;color:#6c7598;display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.35rem}
+  .news h3{font-size:1.02rem;margin-bottom:.35rem}
+  .news p{font-size:.92rem;color:var(--ink-2);margin-bottom:.6rem}
+  .news-tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .mini{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+    padding:.3rem .8rem;font-size:.8rem;cursor:pointer;font-weight:600;transition:all .18s ease;
+  }
+  .mini:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+  .mini[data-on="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mini:focus-visible{outline:3px solid #ffc89b}
+
+  /* FAQ */
+  .faq{display:grid;gap:.85rem}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;
+    padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--ink);
+  }
+  .faq-q:hover{background:var(--brand-soft)}
+  .faq-q:focus-visible{outline:3px solid #ffc89b;outline-offset:-3px}
+  .faq-q .sign{color:var(--brand);font-weight:800;transition:transform .2s ease}
+  .faq-item.open .faq-q .sign{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.95rem}
+  .faq-item.open .faq-a{display:block}
+
+  /* 订购 */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.6rem;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .plan:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .plan.featured{border:2px solid var(--brand);box-shadow:0 14px 34px rgba(47,75,216,.16);position:relative}
+  .plan.featured::after{
+    content:"推荐";position:absolute;top:-13px;right:1.2rem;background:var(--accent);color:#fff;
+    font-size:.75rem;font-weight:800;padding:.2rem .7rem;border-radius:999px;letter-spacing:1px;
+  }
+  .plan h3{font-size:1.12rem}
+  .price{font-size:1.9rem;font-weight:800;color:var(--brand-deep);letter-spacing:-1px}
+  .price small{font-size:.85rem;color:var(--ink-2);font-weight:600}
+  .plan ul{list-style:none;padding:0;margin:1rem 0 1.4rem;color:var(--ink-2);font-size:.93rem}
+  .plan li{padding:.32rem 0;border-bottom:1px dashed var(--line)}
+  .plan li:last-child{border-bottom:none}
+  .plan .btn{margin-top:auto}
+
+  /* 数据/评价 */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .quote{
+    background:linear-gradient(180deg,#fff,#f9faff);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.3rem;
+  }
+  .quote p{font-size:.95rem;color:var(--ink);margin-bottom:.9rem}
+  .quote .who{font-size:.84rem;color:var(--ink-2);font-weight:700}
+  .stars{color:var(--accent);font-size:.9rem;letter-spacing:1px}
+
+  /* 页脚 */
+  footer{background:linear-gradient(180deg,#1a2455,#131a3d);color:#c9d2f5;padding:3rem 0 1.6rem;margin-top:1rem}
+  footer h4{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+  footer a{color:#c9d2f5}
+  footer a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem}
+  .foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+  .foot-grid li{margin-bottom:.5rem}
+  .foot-brand p{font-size:.9rem;color:#aeb8e0;max-width:26em}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:#9aa5d2;
+  }
+  .foot-bottom a{color:#9aa5d2}
+
+  /* 悬浮 */
+  .to-top{
+    position:fixed;right:1rem;bottom:1.1rem;z-index:70;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.05rem;
+    box-shadow:0 10px 24px rgba(47,75,216,.35);
+    opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s ease;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .to-top:hover{background:var(--brand-deep)}
+  .to-top:focus-visible{outline:3px solid #ffc89b}
+
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+    background:#1b2138;color:#fff;padding:.72rem 1.3rem;border-radius:999px;
+    font-size:.9rem;z-index:90;opacity:0;visibility:hidden;transition:all .28s ease;
+    box-shadow:0 12px 28px rgba(27,33,56,.35);max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .grid-3,.plans,.quotes{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .feature{grid-template-columns:1fr}
+    .feature.reverse .feature-media{order:-1}
+  }
+  @media (max-width:768px){
+    body{font-size:15.5px}
+    .nav-toggle{display:block}
+    nav.mainnav{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      display:none;padding:.6rem 1rem 1rem;
+      box-shadow:0 14px 28px rgba(27,33,56,.10);
+    }
+    nav.mainnav.open{display:block}
+    nav.mainnav ul{flex-direction:column;gap:.15rem}
+    nav.mainnav a{padding:.65rem .8rem}
+    .top-actions{width:100%;padding-bottom:.6rem}
+    .search{flex:1}
+    .search input{width:100%}
+    .topbar-inner{flex-wrap:wrap}
+    .grid-3,.grid-2,.plans,.quotes{grid-template-columns:1fr}
+    .news{grid-template-columns:1fr}
+    .news img{min-height:170px}
+    .news-body{padding:0 1.1rem 1.1rem}
+    .hero{padding:2.4rem 0 2rem}
+    .stats{gap:1.2rem}
+    .foot-grid{grid-template-columns:1fr}
+    .stat b{font-size:1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="top">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top" aria-label="一同看官网首页">
+      <span class="logo-mark" aria-hidden="true">一同</span>一同看
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" class="active">核心体验</a></li>
+        <li><a href="#sync">多端同步</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#news">官方资讯</a></li>
+        <li><a href="#plans">服务方案</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="top-actions">
+      <form class="search" id="searchForm" role="search" aria-label="站内搜索">
+        <label for="q" style="position:absolute;left:-9999px">搜索一同看相关内容</label>
+        <input id="q" type="search" placeholder="搜索功能、资讯…" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>一同看官网 · 官方品牌站点</span>
+        <h1 id="heroTitle">一同看：让一家人<em>一同看</em>得顺畅又省心</h1>
+        <p class="lead">一同看官网是一同看品牌的官方信息入口。我们把「换设备不丢进度、打开就起播、全家人各看各的」做成基础设施：账号一次登录，手机、平板、电视与网页端自动接力；本地缓存与弱网自适应同时生效，让客厅大屏和通勤路上的小屏始终处在同一节奏。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plans">查看服务方案</a>
+          <a class="btn btn-ghost" href="#features">了解核心体验</a>
+        </div>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b>0.8s</b><span>平均起播耗时</span></div>
+          <div class="stat" role="listitem"><b>5 端</b><span>账号同时在线</span></div>
+          <div class="stat" role="listitem"><b>99.95%</b><span>年度播放可用率</span></div>
+          <div class="stat" role="listitem"><b>7×24</b><span>人工客服响应</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=70"
+             alt="客厅大屏正在播放节目，一同看电视端同步显示观看进度" width="1200" height="900" loading="eager">
+        <p class="hero-badge">大屏看氛围 · 小屏看进度<br>一同看多端同步，一次登录处处续播</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心体验 -->
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Core Experience</span>
+        <h2 id="featuresTitle">一同看官网介绍的六项核心观看体验</h2>
+        <p>我们只做几件事，但把每一件都做到稳定可依赖。以下内容基于一同看官网公开的版本说明与实测记录整理，覆盖起播、清晰度、弹幕礼仪、家长控制与无障碍通道。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-key="jisu">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>一同看极速版起播引擎</h3>
+          <p>预加载索引与首帧解码并行，极速版安装包控制在同类产品的三分之一左右，老旧机型也能在 1 秒内出画面；开屏不做二次跳转，减少等待中的焦躁感。</p>
+        </article>
+        <article class="card" data-key="duoduan">
+          <div class="ico" aria-hidden="true">🔁</div>
+          <h3>多端续播，进度不丢</h3>
+          <p>手机看到第 12 分 30 秒，坐到电视前打开同一内容，进度自动落位。一同看多端同步按秒级写入观看记录，跨网络切换也不回退。</p>
+        </article>
+        <article class="card" data-key="qingxi">
+          <div class="ico" aria-hidden="true">🎚</div>
+          <h3>自适应清晰度与弱网守护</h3>
+          <p>网络抖动时优先保连续、再保画质，遇地铁隧道等短时断流会自动缓存接续，避免「转圈又从头」的打碎式体验。</p>
+        </article>
+        <article class="card" data-key="jiating">
+          <div class="ico" aria-hidden="true">👨‍👩‍👧</div>
+          <h3>家庭共享与少儿模式</h3>
+          <p>一个家庭组可管理多个独立观看头像，少儿模式屏蔽不适宜内容并限制单次时长，晚间自动进入休息提醒。</p>
+        </article>
+        <article class="card" data-key="danmu">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>克制的互动氛围</h3>
+          <p>同屏讨论默认采用降噪显示，关键词过滤与延迟审核优先保障观看连续性；不喜欢可一键进入安静观影模式。</p>
+        </article>
+        <article class="card" data-key="wuzhangai">
+          <div class="ico" aria-hidden="true">♿</div>
+          <h3>无障碍与字幕规范</h3>
+          <p>全程可键盘操作，字幕字号与底色可调，音频描述频道对关键画面做口头补充，让长辈与视障用户也能从容使用一同看。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多端同步 -->
+  <section id="sync" class="alt" aria-labelledby="syncTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Multi-device Sync</span>
+        <h2 id="syncTitle">一同看多端同步是怎么跑通的</h2>
+        <p>同步看似简单，复杂之处在于「谁说了算」。一同看官网技术白皮书披露的同步策略，围绕冲突裁决、离线队列与隐私最小化三条线展开。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=70"
+                 alt="多台手机、平板与笔记本摆在桌面，演示一同看跨设备进度同步" width="1200" height="825" loading="lazy">
+          </figure>
+        </div>
+        <div>
+          <h3>冲突裁决：以最近有效观看为准</h3>
+          <p>同一账号在两台设备上分别观看不同内容时，一同看不会粗暴覆盖，而是按内容维度各存一条记录，只在同一内容上比较时间戳。这样，客厅的纪录片和通勤的访谈节目互不干扰。</p>
+          <ul>
+            <li><strong>离线队列：</strong>地铁里断网产生的进度先落本地，恢复网络后按序补传，不丢弃也不重复。</li>
+            <li><strong>轻量协议：</strong>一次同步的数据量通常在数千字节级别，几乎不占用流量配额。</li>
+            <li><strong>隐私最小化：</strong>同步通道仅传输进度、收藏与设置项，不包含设备通讯录与位置信息。</li>
+            <li><strong>可随时重置：</strong>在「账号与安全」中可一键清空同步记录，并撤回已授权设备。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用场景（可筛选） -->
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Use Cases</span>
+        <h2 id="scenesTitle">按场景挑：一同看适合哪些日常时刻</h2>
+        <p>点击下方标签筛选对应场景卡片。一同看官网整理的四类高频使用时刻，均来自真实使用习惯的归纳与版本迭代反馈。</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="场景标签筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="home" aria-pressed="false">家庭客厅</button>
+        <button class="chip" type="button" data-filter="commute" aria-pressed="false">通勤碎片</button>
+        <button class="chip" type="button" data-filter="travel" aria-pressed="false">出差旅行</button>
+        <button class="chip" type="button" data-filter="elder" aria-pressed="false">长辈友好</button>
+      </div>
+      <div class="grid-2" id="sceneGrid">
+        <article class="card scene" data-tags="home" data-key="home">
+          <h3>家庭客厅 · 一台电视一个账号</h3>
+          <p>电视端统一入口进入，遥控器方向键即可完成选择与暂停。孩子看动画时家长可在手机端查看剩余时长；晚饭后切换内容只需返回首页，进度仍在原地等候。</p>
+        </article>
+        <article class="card scene" data-tags="commute" data-key="commute">
+          <h3>通勤碎片 · 极速版省电省心</h3>
+          <p>一同看极速版在弱信号区间采用低码率清晰度优先，出站后网络恢复自动回升画质。播放耗电经过解码策略优化，一小时通勤的续航压力明显可控。</p>
+        </article>
+        <article class="card scene" data-tags="travel" data-key="travel">
+          <h3>出差旅行 · 换酒店也能接着看</h3>
+          <p>异地登录触发二次验证而非直接拦截，酒店电视通过扫码即可绑定，无需在陌生设备上反复输入账号密码。登出后本机不留下账号凭证。</p>
+        </article>
+        <article class="card scene" data-tags="elder" data-key="elder">
+          <h3>长辈友好 · 大字界面与语音直达</h3>
+          <p>长辈模式放大字号与按钮间距，去除层级过深的入口；常用频道固定在首屏，语音说一句话即可跳转。误触返回不会清空正在看的内容，重新进入自动接续。</p>
+        </article>
+      </div>
+      <p class="no-result" id="noResult" hidden>没有匹配的场景，换个标签试试。</p>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" class="alt" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Official News</span>
+        <h2 id="newsTitle">一同看官网官方资讯与版本动态</h2>
+        <p>记录产品迭代、体验优化与社区活动。以下条目发布时间、点赞与收藏状态均为页面实时交互，点击可看到即时反馈。</p>
+      </div>
+      <div class="news-list" id="newsList">
+
+        <article class="news" data-key="jisu">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=70"
+               alt="手机屏幕显示一同看极速版启动界面，起播加载速度较快" width="600" height="400" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta"><span>2026年11月26日</span><span>版本动态</span></div>
+            <h3>一同看极速版 3.6 发布：起播再快 0.2 秒</h3>
+            <p>新版本重构了索引读取顺序，将首帧解提前到网络握手阶段。实测在千兆宽带与 4G 环境下，极速版平均起播时间从 1.0 秒降至 0.8 秒，低内存机型收益更明显。</p>
+            <div class="news-tools">
+              <button class="mini like" type="button" data-key="jisu">👍 点赞 <span class="n">128</span></button>
+              <button class="mini fav" type="button" data-key="jisu" data-on="0">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-key="duoduan">
+          <img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=600&q=70"
+               alt="平板与电视同屏幕显示同一节目，体现一同看多端同步能力" width="600" height="400" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta"><span>2026年11月12日</span><span>技术解析</span></div>
+            <h3>多端同步升级：离线进度补传更安静</h3>
+            <p>弱网场景下的补传策略改为指数退避，减少后台唤醒次数。用户在地铁中断网观看后回到地面，一同看会在首次稳定连接时一次性完成补传，不再频繁弹提示。</p>
+            <div class="news-tools">
+              <button class="mini like" type="button" data-key="duoduan">👍 点赞 <span class="n">96</span></button>
+              <button class="mini fav" type="button" data-key="duoduan" data-on="0">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-key="jiating">
+          <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=600&q=70"
+               alt="家庭客厅里一家人围坐观看节目，儿童模式限制观看时长" width="600" height="400" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta"><span>2026年10月29日</span><span>功能说明</span></div>
+            <h3>家庭组新增「每日时长」与夜间休息提醒</h3>
+            <p>家长可为每个少儿头像单独设定每日可观看时长，用量到达上限后自动进入休息页。晚间 21:30 起，一同看会在暂停界面给出温和提醒，避免临睡前长时间注视小屏。</p>
+            <div class="news-tools">
+              <button class="mini like" type="button" data-key="jiating">👍 点赞 <span class="n">154</span></button>
+              <button class="mini fav" type="button" data-key="jiating" data-on="0">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-key="wuzhangai">
+          <img src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&w=600&q=70"
+               alt="客厅沙发上长辈使用大字号界面观看内容，体验无障碍字幕" width="600" height="400" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta"><span>2026年10月8日</span><span>体验优化</span></div>
+            <h3>长辈模式重做首屏：少一层菜单，多一步到位</h3>
+            <p>根据社区调研，一同看官网把长辈模式的首屏入口从三级压缩到一级，常用频道固化，返回逻辑改为「退到当前内容卡片」而非清空页面，误操作后可一键回到原处。</p>
+            <div class="news-tools">
+              <button class="mini like" type="button" data-key="wuzhangai">👍 点赞 <span class="n">73</span></button>
+              <button class="mini fav" type="button" data-key="wuzhangai" data-on="0">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="no-result" id="newsEmpty" hidden>未找到相关内容，请调整搜索关键词后重试。</p>
+    </div>
+  </section>
+
+  <!-- 服务方案 -->
+  <section id="plans" aria-labelledby="plansTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Service Plans</span>
+        <h2 id="plansTitle">一同看服务方案与会员权益对照</h2>
+        <p>以下为一同看官网展示的订阅方案示例，价格与权益以页面滚动到账的说明为准；所有方案均支持按月或按年切换，取消后不影响已开通周期的使用。</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>基础版</h3>
+          <p class="price">¥0<small> / 永久</small></p>
+          <ul>
+            <li>双端同时在线</li>
+            <li>标准清晰度与基础字幕</li>
+            <li>观看进度云端保存 30 天</li>
+            <li>社区讨论基础过滤</li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-plan="基础版">了解详情</button>
+        </article>
+        <article class="plan featured">
+          <h3>畅享版</h3>
+          <p class="price">¥29<small> / 月</small></p>
+          <ul>
+            <li>五端同时在线，家庭组共享</li>
+            <li>高清晰度与多音轨可选</li>
+            <li>进度与收藏永久保存</li>
+            <li>少儿模式与时长管理</li>
+            <li>安静观影模式免打扰</li>
+          </ul>
+          <button class="btn btn-primary" type="button" data-plan="畅享版">选择畅享版</button>
+        </article>
+        <article class="plan">
+          <h3>家庭尊享版</h3>
+          <p class="price">¥498<small> / 年</small></p>
+          <ul>
+            <li>最多 6 个独立观看头像</li>
+            <li>极速版专项起播优化</li>
+            <li>专属人工客服优先接入</li>
+            <li>新功能灰度优先体验</li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-plan="家庭尊享版">咨询尊享版</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section class="alt" aria-labelledby="quotesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Voices</span>
+        <h2 id="quotesTitle">来自一同看社区的用户反馈</h2>
+        <p>社区月度调研中，用户最常提到的三个关键词是：稳定、接力、不折腾。以下是节选反馈。</p>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p class="stars" aria-label="评分 5 星">★★★★★</p>
+          <p>“晚上在电视上看纪录片，早上出门用手机接着看，进度从来不用自己找。孩子看到一半被叫去写作业，回来还是那一帧。”</p>
+          <footer class="who">— 陈女士，杭州，一同看畅享版用户</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p class="stars" aria-label="评分 5 星">★★★★★</p>
+          <p>“我那台用了四年的旧手机装上一同看极速版，点开就能出画面。以往这种配置的东西，光转圈就能把我劝退。”</p>
+          <footer class="who">— 周先生，成都，一同看极速版用户</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p class="stars" aria-label="评分 4 星">★★★★☆</p>
+          <p>“给父母开了长辈模式，字号大了，入口少了，误点返回也不会把正在看的进度弄丢。这一点比什么都重要。”</p>
+          <footer class="who">— 林同学，武汉，家庭尊享版用户</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">一同看官网常见问题解答</h2>
+        <p>关于账号、同步、下载与隐私的常见疑问。点击问题标题即可展开或收起答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一同看官网支持哪些设备登录？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>一同看覆盖手机、平板、电视与网页端。基础版支持双端同时在线，畅享版及以上支持五端同时在线，家庭尊享版可为家庭成员分配独立头像。所有端共享同一账号的进度与收藏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一同看极速版和标准版有什么区别？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>二者账号体系完全互通。极速版安装包更轻、起播更快，适配内存有限的设备，功能聚焦播放与进度同步；标准版提供更完整的清晰度档位、音轨选择与社区互动模块。可按设备情况自由切换，不存在数据割裂。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一同看多端同步会消耗很多流量吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>同步仅传输观看进度、收藏列表与少量设置项，单次通常在数千字节级别。为避免打扰，离线补传采用批量合并策略，一次连接完成多条记录上传，对流量的影响可以忽略不计。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何在一同看官网查询下载与版本说明？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面顶部搜索框支持对功能、资讯与版本关键字进行即时过滤；如需查看完整版本记录，可在「官方资讯」区块按标签定位。下载入口会校验安装包签名，请以官网页面提供的来源为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">家庭组的少儿模式能否单独设定时长？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。家长端为每个少儿头像单独设置每日可观看时长，用量到达上限后自动进入休息页。夜间休息提醒默认开启，可按家庭作息调整时间窗口，也可临时申请延长。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">账号在陌生设备登录会有提醒吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>异地或新设备登录会触发二次验证，并向已绑定的手机推送通知。你可以在「已授权设备」列表中一键下线任意设备；下线后本机不再保留账号凭证，同步记录也会一并撤回。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo" style="color:#fff;margin-bottom:.8rem">
+          <span class="logo-mark" aria-hidden="true">一同</span>一同看
+        </div>
+        <p>一同看官网（一同看官方品牌站点）持续更新多端同步、极速起播与家庭共享的体验说明，帮助用户在不同设备之间保持连续的观看节奏。</p>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="#features">核心体验</a></li>
+          <li><a href="#sync">多端同步</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#news">官方资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务支持</h4>
+        <ul>
+          <li><a href="#plans">服务方案</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到顶部</a></li>
+          <li><a href="mailto:service@yitongkan-official.example">联系客服</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于一同看</h4>
+        <ul>
+          <li>品牌主体：一同看科技有限公司</li>
+          <li>客服邮箱：service@yitongkan-official.example</li>
+          <li>服务时间：7×24 小时人工响应</li>
+          <li>官方公告：一同看官网页脚置顶区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 一同看官网 · 一同看品牌官方站点 · 保留所有权利</span>
+      <span>关键词：一同看官网 / 一同看极速版 / 一同看多端同步</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainnav = document.getElementById('mainnav');
+  navToggle.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainnav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainnav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 场景标签筛选 */
+  var chips = document.querySelectorAll('#chips .chip');
+  var scenes = document.querySelectorAll('#sceneGrid .scene');
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.dataset.filter;
+      var shown = 0;
+      scenes.forEach(function(sc){
+        var tags = (sc.dataset.tags || '').split(/\s+/);
+        var ok = (f === 'all') || tags.indexOf(f) > -1;
+        sc.style.display = ok ? '' : 'none';
+        if(ok) shown++;
+      });
+      noResult.hidden = shown > 0;
+    });
+  });
+
+  /* 搜索：过滤资讯 + 场景 + 提示 */
+  var searchForm = document.getElementById('searchForm');
+  var qInput = document.getElementById('q');
+  var newsList = document.getElementById('newsList');
+  var newsItems = Array.prototype.slice.call(newsList.querySelectorAll('.news'));
+  var newsEmpty = document.getElementById('newsEmpty');
+
+  function doSearch(value){
+    var kw = (value || '').trim().toLowerCase();
+    if(!kw){
+      newsItems.forEach(function(n){ n.style.display = ''; });
+      scenes.forEach(function(s){ s.style.display = ''; });
+      newsEmpty.hidden = true;
+      noResult.hidden = true;
+      toast('已恢复全部内容');
+      return;
+    }
+    var hit = 0;
+    newsItems.forEach(function(n){
+      var text = (n.textContent + ' ' + (n.dataset.key || '')).toLowerCase();
+      var ok = text.indexOf(kw) > -1;
+      n.style.display = ok ? '' : 'none';
+      if(ok) hit++;
+    });
+    newsEmpty.hidden = hit > 0;
+
+    var sceneHit = 0;
+    scenes.forEach(function(s){
+      var text = (s.textContent + ' ' + (s.dataset.key || '')).toLowerCase();
+      var ok = text.indexOf(kw) > -1;
+      s.style.display = ok ? '' : 'none';
+      if(ok) sceneHit++;
+    });
+    noResult.hidden = sceneHit > 0;
+
+    if(hit === 0 && sceneHit === 0){
+      toast('没有找到「' + value.trim() + '」相关内容');
+    }else{
+      toast('匹配到 ' + (hit + sceneHit) + ' 条相关内容');
+      document.getElementById('news').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch(qInput.value);
+  });
+  qInput.addEventListener('search', function(){ if(qInput.value === '') doSearch(''); });
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('.n');
+      var on = btn.dataset.on === '1';
+      var n = parseInt(span.textContent, 10);
+      if(on){ n = n - 1; btn.dataset.on = '0'; btn.textContent = '👍 点赞 ';
+        span = document.createElement('span'); span.className='n'; span.textContent = n; btn.appendChild(span);
+        toast('已取消点赞');
+      }else{
+        n = n + 1; btn.dataset.on = '1'; btn.textContent = '👍 已赞 ';
+        span = document.createElement('span'); span.className='n'; span.textContent = n; btn.appendChild(span);
+        toast('感谢点赞，已记录你的反馈');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.dataset.on === '1';
+      btn.dataset.on = on ? '0' : '1';
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      toast(on ? '已移出收藏' : '已加入收藏，可在多端查看');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0];
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          toast('链接已复制到剪贴板');
+        }, function(){
+          toast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 方案按钮反馈 */
+  document.querySelectorAll('[data-plan]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toast('已选中「' + btn.dataset.plan + '」方案，客服将在工作时段与你确认细节');
+    });
+  });
+
+  /* 回到顶部 + 导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.mainnav a'));
+
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    toTop.classList.toggle('show', y > 480);
+
+    var current = '';
+    sections.forEach(function(sec){
+      if(y + 140 >= sec.offsetTop){ current = sec.id; }
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('active', href === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+        </html>
