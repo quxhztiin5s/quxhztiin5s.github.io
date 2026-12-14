@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红花影视_红花影视在线观影平台_红花影视剧集资讯</title>
+<meta name="description" content="红花影视是专注华语影视剧集与电影观影的在线平台，聚合热播剧集、影视资讯、演员动态与精选片单，提供流畅高清的观影体验与真实影评互动社区。">
+<meta name="keywords" content="红花影视,在线观影,影视剧集,电影,影视资讯,演员动态,精选片单">
+<meta name="author" content="红花影视">
+<meta property="og:title" content="红花影视_红花影视在线观影平台_红花影视剧集资讯">
+<meta property="og:description" content="红花影视聚合热播剧集与电影，提供高清观影、影视资讯与精选片单。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --primary:#c2185b;
+  --primary-dark:#8e0e42;
+  --primary-light:#f8d7e4;
+  --accent:#ff8f6b;
+  --ink:#2b2430;
+  --ink-soft:#5b5262;
+  --bg:#fdf7f9;
+  --bg-alt:#fbeef3;
+  --card:#ffffff;
+  --line:#efd9e3;
+  --ok:#2e8b6a;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(142,14,66,.08);
+  --shadow-lg:0 16px 40px rgba(142,14,66,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--primary-dark);text-decoration:none;}
+a:hover{color:var(--primary);}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;letter-spacing:.3px;}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);}
+h3{font-size:clamp(1.1rem,2vw,1.3rem);}
+p{margin:0 0 1em;}
+ul{padding-left:1.2em;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+.container{width:min(1180px,92vw);margin-inline:auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(253,247,249,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{
+  font-size:1.5rem;font-weight:800;color:var(--primary-dark);
+  display:flex;align-items:center;gap:.45rem;letter-spacing:1px;white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:inline-block;
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.4rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-soft);
+  transition:.22s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--primary-light);color:var(--primary-dark);}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .7rem;font-size:1.15rem;cursor:pointer;color:var(--primary-dark);
+}
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 80% -10%,rgba(255,143,107,.28),transparent 70%),
+    radial-gradient(900px 380px at 8% 10%,rgba(194,24,91,.18),transparent 65%),
+    linear-gradient(160deg,#fdf7f9,#fbeef3);
+  padding:clamp(2rem,6vw,4.2rem) 0 clamp(1.8rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,4vw,3rem);align-items:center;}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--ink-soft);max-width:36em;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none;}
+.hero-badges li{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .85rem;font-size:.85rem;color:var(--primary-dark);box-shadow:var(--shadow);
+}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.65rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#e0417f);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);color:#fff;}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--primary-dark);}
+.btn-ghost:hover{background:var(--primary-light);}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:6px solid #fff;transform:rotate(-1.2deg);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* Section base */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0;}
+.section-head{max-width:44em;margin-bottom:1.6rem;}
+.section-head p{color:var(--ink-soft);margin-bottom:0;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;font-weight:700;
+  color:var(--primary);text-transform:uppercase;margin-bottom:.4rem;
+}
+.alt-bg{background:var(--bg-alt);border-block:1px solid var(--line);}
+
+/* Search & filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.8rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:0;padding:.6rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;background:var(--bg);color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{outline:2px solid var(--primary-light);background:#fff;}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.86rem;cursor:pointer;color:var(--ink-soft);transition:.2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark);}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.no-result{grid-column:1/-1;color:var(--ink-soft);padding:1rem 0;}
+
+/* Cards grid */
+.card-grid{
+  display:grid;gap:1.2rem;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.5px;
+  background:var(--primary-light);color:var(--primary-dark);
+  padding:.18rem .6rem;border-radius:999px;margin-bottom:.55rem;
+}
+.card h3{font-size:1.08rem;margin-bottom:.35rem;}
+.card p{font-size:.9rem;color:var(--ink-soft);flex:1;margin-bottom:.8rem;}
+.card-meta{display:flex;gap:.7rem;align-items:center;font-size:.82rem;color:var(--ink-soft);}
+.card-actions{display:flex;gap:.5rem;margin-top:.75rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:.82rem;padding:.3rem .75rem;cursor:pointer;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light);}
+.mini-btn.liked{background:var(--primary);border-color:var(--primary);color:#fff;}
+.mini-btn.saved{background:var(--ok);border-color:var(--ok);color:#fff;}
+
+/* News list */
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  display:grid;grid-template-columns:auto 1fr;gap:1.1rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow);transition:.22s;
+}
+.news-item:hover{transform:translateX(4px);border-color:#e6b9cd;}
+.news-date{
+  width:74px;text-align:center;border-radius:12px;background:var(--primary-light);
+  color:var(--primary-dark);padding:.5rem .2rem;font-weight:700;align-self:start;
+}
+.news-date span{display:block;font-size:.7rem;font-weight:500;letter-spacing:1px;}
+.news-date strong{font-size:1.35rem;line-height:1;}
+.news-item h3{font-size:1.05rem;margin-bottom:.3rem;}
+.news-item p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* Stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.1rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:1.9rem;color:var(--primary);line-height:1.2;}
+.stat span{font-size:.88rem;color:var(--ink-soft);}
+
+/* Detail / about */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,2.8rem);align-items:center;}
+.two-col img{border-radius:18px;box-shadow:var(--shadow-lg);}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.6rem;color:var(--ink-soft);}
+.check-list li::before{
+  content:"✦";position:absolute;left:0;top:0;color:var(--primary);font-size:1rem;
+}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";color:var(--primary);font-size:1.3rem;transition:.25s;flex:none;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.1rem;color:var(--ink-soft);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem;}
+
+/* Footer */
+.site-footer{
+  background:linear-gradient(160deg,#3a1a2b,#5a1f3b);
+  color:#f6dbe6;padding:2.6rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem;letter-spacing:1px;}
+.site-footer a{color:#f6dbe6;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#e9c3d4;text-align:center;
+}
+.footer-brand p{font-size:.9rem;color:#ecc9d8;max-width:30em;}
+
+/* Toast & modal & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:.3s;z-index:100;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--primary);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:.3s;z-index:90;
+}
+#backTop.show{opacity:1;visibility:visible;}
+#backTop:hover{background:var(--primary-dark);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{transform:none;order:-1;}
+  .two-col{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:15px;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+    padding:.6rem 5vw 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.6rem .8rem;}
+  .news-item{grid-template-columns:1fr;}
+  .news-date{width:auto;display:inline-flex;gap:.4rem;align-items:center;justify-content:center;padding:.3rem .8rem;}
+  .news-date strong{font-size:1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-row .btn{flex:1 1 100%;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo"><span class="dot" aria-hidden="true"></span>红花影视</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#hot">热播剧场</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#picks">精选片单</a></li>
+        <li><a href="#about">关于平台</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">红花影视 · 华语观影社区</span>
+        <h1 id="heroTitle">红花影视：把好剧与好电影，留给真正爱看的人</h1>
+        <p class="lead">红花影视是一个专注华语剧集与电影的在线观影平台。我们把热播短剧、年度长剧、类型电影与幕后资讯整理成清晰的栏目，让你在三分钟内找到今晚想看的那一部，也能在影评区遇见同频的观众。</p>
+        <ul class="hero-badges">
+          <li>高清流畅播放</li>
+          <li>每日剧集更新</li>
+          <li>真实影评互动</li>
+          <li>多端同步收藏</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#hot">浏览热播剧场</a>
+          <a class="btn btn-ghost" href="#picks">查看精选片单</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="红花影视影院大屏与观众席，营造沉浸式观影氛围" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Hot 剧场 -->
+  <section id="hot" aria-labelledby="hotTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">热播剧场</span>
+        <h2 id="hotTitle">红花影视本周热度剧集与电影</h2>
+        <p>以下片目按红花影视站内播放热度与观众讨论量整理，涵盖都市情感、悬疑推理、古装群像与纪录影像四类。你可以用下方搜索框即时过滤片名，也可以点击标签快速切换类型。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <label for="searchInput" style="position:absolute;left:-9999px;">搜索片名</label>
+        <input type="search" id="searchInput" placeholder="输入片名或关键词，例如：长安、悬疑、纪录片" autocomplete="off">
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="都市" type="button">都市情感</button>
+        <button class="chip" data-cat="悬疑" type="button">悬疑推理</button>
+        <button class="chip" data-cat="古装" type="button">古装群像</button>
+        <button class="chip" data-cat="纪录" type="button">纪录影像</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+
+        <article class="card" data-cat="都市" data-title="夜航西岸">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="夜航西岸剧集海报，城市夜色下的两位主角" loading="lazy">
+          <div class="card-body">
+            <span class="tag">都市情感</span>
+            <h3>夜航西岸</h3>
+            <p>一部讲述海边小城三组家庭交错的都市剧，节奏舒缓，台词扎实，适合在夜晚安静地看两集。</p>
+            <div class="card-meta"><span>全 24 集</span><span>评分 8.6</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">128</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-title="第七封回信">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="第七封回信悬疑剧剧照，暗色走廊中的信件特写" loading="lazy">
+          <div class="card-body">
+            <span class="tag">悬疑推理</span>
+            <h3>第七封回信</h3>
+            <p>一桩旧案、七封回信与一位不肯放手的编辑。红花影视悬疑专区的口碑作品，反转集中在后四集。</p>
+            <div class="card-meta"><span>全 16 集</span><span>评分 8.9</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">204</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="古装" data-title="长安微雨">
+          <img src="https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?auto=format&fit=crop&w=700&q=70" alt="长安微雨古装剧海报，古建筑屋檐与细雨" loading="lazy">
+          <div class="card-body">
+            <span class="tag">古装群像</span>
+            <h3>长安微雨</h3>
+            <p>以一座书坊为线索，串起长安城中数位小人物的选择。服化道克制，群像戏是最大看点。</p>
+            <div class="card-meta"><span>全 32 集</span><span>评分 8.4</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">176</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="纪录" data-title="海边的手艺人">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="海边的手艺人纪录片画面，海边工作坊与手工工具" loading="lazy">
+          <div class="card-body">
+            <span class="tag">纪录影像</span>
+            <h3>海边的手艺人</h3>
+            <p>六位海边匠人、一门快要失传的手艺。画面干净，旁白克制，是红花影视纪录片单元的常驻推荐。</p>
+            <div class="card-meta"><span>全 6 集</span><span>评分 9.1</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">241</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-title="午后三点半">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="午后三点半电影剧照，咖啡馆窗边光线与人物剪影" loading="lazy">
+          <div class="card-body">
+            <span class="tag">都市情感</span>
+            <h3>午后三点半</h3>
+            <p>一部轻量级都市电影，讲述两个陌生人在同一家咖啡馆的四个下午。适合周末午后的轻松观影。</p>
+            <div class="card-meta"><span>电影 · 98 分钟</span><span>评分 7.9</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">93</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-title="雾港档案">
+          <img src="https://images.unsplash.com/photo-1512070679279-8988d32161be?auto=format&fit=crop&w=700&q=70" alt="雾港档案悬疑片剧照，雾气笼罩的港口与灯塔" loading="lazy">
+          <div class="card-body">
+            <span class="tag">悬疑推理</span>
+            <h3>雾港档案</h3>
+            <p>港口、旧档案与一位退休警探。红花影视自制短剧，每集二十分钟，适合通勤路上连续追看。</p>
+            <div class="card-meta"><span>全 12 集</span><span>评分 8.2</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <span class="cnt">141</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">影视资讯</span>
+        <h2 id="newsTitle">红花影视行业观察与片场动态</h2>
+        <p>我们关注剧集从立项到上线的每一步，也关注屏幕之外的人和事。以下资讯由红花影视编辑整理，帮助你了解近期华语影视的创作方向与观众口味变化。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><strong>03</strong><span>12月</span></div>
+          <div>
+            <h3>短剧集热度持续上升，二十分钟叙事成为新选择</h3>
+            <p>近一季红花影视站内数据显示，单集二十分钟以内的短剧集播放完成率明显高于长剧。观众更愿意在通勤、午休等碎片时间完成一集的观看，也更容易因此形成连续追更的习惯。多家制作方开始把悬疑、都市轻喜剧作为短剧集的主要方向。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>28</strong><span>11月</span></div>
+          <div>
+            <h3>古装群像剧回暖，观众更在意人物是否可信</h3>
+            <p>从近期的讨论热度来看，观众对古装剧的评价重心正在从服化道转向人物动机是否成立。红花影视影评区中，关于配角线与群像结构的讨论显著增加，这也让更多制作方愿意在剧本阶段打磨人物关系，而非只依赖单一主角撑起整部剧。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>21</strong><span>11月</span></div>
+          <div>
+            <h3>纪录片单元新增六部作品，聚焦手艺与日常</h3>
+            <p>红花影视纪录片专区本季新增六部作品，主题集中在海边手艺、城市旧街与家庭记忆。它们没有强烈的戏剧冲突，却以稳定的镜头语言记录真实生活。编辑推荐从《海边的手艺人》开始，一集一个匠人，适合慢慢看。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>14</strong><span>11月</span></div>
+          <div>
+            <h3>影评区上线收藏夹功能，片单可跨设备同步</h3>
+            <p>红花影视近期完善了收藏夹体验，用户可以在卡片上直接收藏剧集或电影，并将片单同步到不同设备。配合原有的点赞与评论功能，观众可以更快地把「想看的」和「看过的」分开管理，也方便为朋友整理一份专属推荐。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选片单 -->
+  <section id="picks" aria-labelledby="picksTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">精选片单</span>
+        <h2 id="picksTitle">按心情挑片：红花影视四份主题片单</h2>
+        <p>片单由红花影视编辑与活跃影评人共同整理，围绕不同的观看场景给出具体推荐。每一份都控制在六部以内，避免选择困难。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?auto=format&fit=crop&w=700&q=70" alt="深夜观影片单封面，夜晚城市灯光与投影屏幕" loading="lazy">
+          <div class="card-body">
+            <span class="tag">深夜独处</span>
+            <h3>适合一个人看完的老片</h3>
+            <p>节奏偏慢、情绪克制的作品集合。适合在关掉灯的房间里，从头看到尾，不做任何中断。</p>
+            <div class="card-meta"><span>6 部作品</span><span>编辑推荐</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=700&q=70" alt="周末合家欢片单封面，明亮客厅与电视画面" loading="lazy">
+          <div class="card-body">
+            <span class="tag">周末合家欢</span>
+            <h3>一家人一起看的轻喜剧</h3>
+            <p>不需要太多背景知识，笑点干净，适合和父母或孩子一起观看。片单已按观影时长排序。</p>
+            <div class="card-meta"><span>6 部作品</span><span>轻松无负担</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=700&q=70" alt="悬疑推理片单封面，昏暗房间与放大镜" loading="lazy">
+          <div class="card-body">
+            <span class="tag">推理爱好者</span>
+            <h3>线索藏在细节里的悬疑剧</h3>
+            <p>每一部都值得暂停回看。红花影视悬疑专区的头部推荐，注意别在评论区被剧透。</p>
+            <div class="card-meta"><span>5 部作品</span><span>高能反转</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=700&q=70" alt="纪录影像片单封面，电影放映机与胶片" loading="lazy">
+          <div class="card-body">
+            <span class="tag">纪录与真实</span>
+            <h3>把镜头交给普通人的纪录片</h3>
+            <p>没有宏大旁白，只有真实的日常。适合在需要安静下来的时候，一集一集慢慢看。</p>
+            <div class="card-meta"><span>6 部作品</span><span>真诚记录</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stat-grid" style="margin-top:2rem;">
+        <div class="stat"><strong>3200+</strong><span>在架剧集与电影</span></div>
+        <div class="stat"><strong>86万</strong><span>注册观影用户</span></div>
+        <div class="stat"><strong>每日</strong><span>剧集内容更新</span></div>
+        <div class="stat"><strong>4.8</strong><span>用户综合满意度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于平台 -->
+  <section id="about" class="alt-bg" aria-labelledby="aboutTitle">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">关于平台</span>
+        <h2 id="aboutTitle">红花影视如何在内容与体验之间取得平衡</h2>
+        <p>红花影视的起点很简单：让想看剧的人，少花时间找剧。我们把影片信息、剧集进度、用户评论与收藏管理放在同一个页面里，减少跳转和重复搜索。播放器优先保证稳定与清晰，列表页优先保证信息密度与筛选效率。</p>
+        <p>在内容上，红花影视为每个栏目设置了固定的更新节奏。热播剧场每日更新，精选片单每周整理一次，影视资讯保持每周三到五条的编辑观察。我们不追求条目数量，而是尽量让每一条推荐都有明确的观看理由。</p>
+        <ul class="check-list">
+          <li>剧集信息完整：集数、时长、类型与简介一目了然</li>
+          <li>评论区鼓励具体讨论，避免无意义剧透</li>
+          <li>收藏与点赞状态即时可见，方便二次查找</li>
+          <li>移动端优先设计，通勤路上也能流畅浏览</li>
+        </ul>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="shareBtn" type="button">复制本站链接</button>
+          <a class="btn btn-ghost" href="#hot">回到热播剧场</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=70" alt="红花影视团队在放映室讨论片单与剧集剪辑" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于红花影视的观影与使用</h2>
+        <p>整理自用户反馈与客服记录，涵盖播放、收藏、评论与片单四个常见场景。若仍有疑问，可在页面底部查看联系方式。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">红花影视的内容多久更新一次？</button>
+          <div class="faq-a"><p>热播剧场按剧集播出节奏每日更新，精选片单每周整理，影视资讯保持每周三到五条。纪录片与老片专区通常按季度集中上新，具体时间会在资讯栏目提前说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏的片单会同步到其他设备吗？</button>
+          <div class="faq-a"><p>会。登录同一账号后，收藏夹会在不同设备之间同步。临时未登录时产生的收藏会保存在当前浏览器本地，登录后可选择合并到账号中。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">评论区可以讨论剧情吗？</button>
+          <div class="faq-a"><p>可以，但建议在涉及关键情节时使用剧透提醒。红花影视的评论区更希望看到具体的观后感与人物分析，而非单纯的情绪表达，这样对其他观众更有参考价值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何给片单投稿？</button>
+          <div class="faq-a"><p>在「精选片单」栏目底部可以找到投稿入口。请附上片单主题、六部以内的作品清单与每部一句话推荐理由。编辑会在七个工作日内回复是否采用，并保留对文案的轻微调整权。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>红花影视</h3>
+      <p>专注华语剧集与电影的在线观影平台。每日更新热播剧场，每周整理精选片单，用清晰的栏目和真实的影评，陪你找到下一部想看的作品。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#hot">热播剧场</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#picks">精选片单</a></li>
+        <li><a href="#about">关于平台</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系我们</h3>
+      <ul>
+        <li>邮箱：hello@honghuayingshi.example</li>
+        <li>合作：partner@honghuayingshi.example</li>
+        <li>投稿：picks@honghuayingshi.example</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    © 2026 红花影视 · 本站内容为观影推荐与资讯整理，片目信息以实际播出为准
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid = document.getElementById('cardGrid');
+  var currentCat = 'all';
+  var noResult = document.createElement('p');
+  noResult.className = 'no-result';
+  noResult.textContent = '没有找到匹配的片目，换个关键词或切回「全部」试试。';
+  noResult.style.display = 'none';
+  grid.appendChild(noResult);
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.getAttribute('data-title') + ' ' + card.textContent).toLowerCase();
+      var matchCat = (currentCat === 'all' || cat === currentCat);
+      var matchText = (q === '' || title.indexOf(q) !== -1);
+      var show = matchCat && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 + 收藏 */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var saveBtn = card.querySelector('.save-btn');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var cntEl = likeBtn.querySelector('.cnt');
+        var num = parseInt(cntEl.textContent, 10);
+        var liked = likeBtn.classList.toggle('liked');
+        cntEl.textContent = liked ? num + 1 : num - 1;
+        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        likeBtn.firstChild.textContent = liked ? '♥ 已喜欢 ' : '♡ 喜欢 ';
+        showToast(liked ? '已加入喜欢：' + card.getAttribute('data-title') : '已取消喜欢');
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.classList.toggle('saved');
+        saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已收藏到我的片单' : '已从片单移除');
+      });
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，去分享给同好吧');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "红花影视",
+  "url": "https://www.honghuayingshi.example/",
+  "description": "红花影视是专注华语剧集与电影的在线观影平台，提供热播剧场、影视资讯与精选片单。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "红花影视",
+    "url": "https://www.honghuayingshi.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.honghuayingshi.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+  </html>
